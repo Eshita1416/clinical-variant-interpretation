@@ -5,6 +5,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      variation_ids:
+        description: "Comma-separated ClinVar Variation IDs"
+        required: false
+        default: "17662"
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -25,7 +30,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - name: Retrieve live ClinVar records
-        run: python -m src.cli --ids "${{ inputs.variation_ids || '17662' }}" --out results
+        run: python -m src.cli --ids "${{ inputs.variation_ids }}" --out results
       - uses: actions/upload-artifact@v4
         if: always()
         with:
