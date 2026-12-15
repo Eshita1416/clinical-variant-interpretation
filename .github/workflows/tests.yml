@@ -21,7 +21,6 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pytest -q
   live-clinvar-demo:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +29,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - name: Retrieve live ClinVar records
-        run: python -m src.cli --ids "${{ inputs.variation_ids }}" --out results
+        run: python -m src.cli --ids "${{ inputs.variation_ids || '17662' }}" --out results
       - uses: actions/upload-artifact@v4
         if: always()
         with:
